@@ -1,0 +1,250 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090e17;
+    color: #f1f5f9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px;
+    min-height: 100vh;
+}
+
+/* CABEÇALHO */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #263347;
+}
+
+header h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+/* STATUS DO SERVIDOR */
+
+.status {
+    color: #4ade80;
+    background: #4ade8010;
+    border: 1px solid #4ade8030;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.status.offline {
+    color: #f87171;
+    background: #f8717110;
+    border-color: #f8717130;
+}
+
+/* ORGANIZAÇÃO DOS CARDS */
+
+main {
+    display: grid;
+    gap: 20px;
+}
+
+/* CORES DOS COMPONENTES */
+
+.cpu {
+    --cor: #38bdf8;
+}
+
+.ram {
+    --cor: #a78bfa;
+}
+
+.gpu {
+    --cor: #4ade80;
+}
+
+/* CARDS */
+
+section {
+    background: #131c2b;
+    border: 1px solid #263347;
+    border-left: 3px solid var(--cor);
+    border-radius: 14px;
+    padding: 28px;
+    transition: border-color 0.3s;
+}
+
+section:hover {
+    border-color: var(--cor);
+}
+
+/* TÍTULOS */
+
+.categoria {
+    color: var(--cor);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+section h2:not(.categoria) {
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+/* INFORMAÇÕES */
+
+p {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.informacoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.informacoes p {
+    background: #090e17;
+    border: 1px solid #263347;
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+/* PORCENTAGENS DE UTILIZAÇÃO */
+
+#uso-cpu,
+#uso-ram,
+#uso-gpu {
+    color: var(--cor);
+    font-size: 28px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+#uso-vram {
+    color: var(--cor);
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* BARRAS DE PROGRESSO */
+
+progress {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: 12px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #253044;
+    margin: 15px 0 20px;
+}
+
+/* FUNDO DAS BARRAS */
+
+progress::-webkit-progress-bar {
+    background: #253044;
+    border-radius: 20px;
+}
+
+/* PREENCHIMENTO DAS BARRAS */
+
+progress::-webkit-progress-value {
+    background: var(--cor);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* COMPATIBILIDADE COM FIREFOX */
+
+progress::-moz-progress-bar {
+    background: var(--cor);
+    border-radius: 20px;
+}
+
+/* TEMPERATURA */
+
+#temperatura-gpu {
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+/* LINHA DIVISÓRIA */
+
+hr {
+    border: none;
+    height: 1px;
+    background: #263347;
+    margin: 25px 0;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    color: #475569;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 30px 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    section h2:not(.categoria) {
+        font-size: 18px;
+    }
+
+    .informacoes {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

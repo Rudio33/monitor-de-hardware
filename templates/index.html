@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hardware Monitor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Hardware Monitor</h1>
+            <p>Monitoramento em tempo real</p>
+        </div>
+
+        <span id="status" class="status">● CONECTANDO</span>
+    </header>
+
+    <main>
+
+        <!-- PROCESSADOR -->
+        <section class="cpu">
+
+            <h2 class="categoria">PROCESSADOR</h2>
+
+            <h2 id="nome-cpu">Carregando...</h2>
+
+            <p id="uso-cpu"></p>
+
+            <progress id="barra-cpu" value="0" max="100"></progress>
+
+            <div class="informacoes">
+                <p id="nucleos-cpu"></p>
+                <p id="threads-cpu"></p>
+            </div>
+
+        </section>
+
+
+        <!-- MEMÓRIA RAM -->
+        <section class="ram">
+
+            <h2 class="categoria">MEMÓRIA RAM</h2>
+
+            <h2>Memória do sistema</h2>
+
+            <p id="uso-ram"></p>
+
+            <progress id="barra-ram" value="0" max="100"></progress>
+
+            <div class="informacoes">
+                <p id="total-ram"></p>
+                <p id="ram-disponivel"></p>
+            </div>
+
+        </section>
+
+
+        <!-- PLACA DE VÍDEO -->
+        <section class="gpu">
+
+            <h2 class="categoria">PLACA DE VÍDEO</h2>
+
+            <h2 id="nome-gpu">Carregando...</h2>
+
+            <p id="uso-gpu"></p>
+
+            <progress id="barra-gpu" value="0" max="100"></progress>
+
+            <p id="temperatura-gpu"></p>
+
+            <hr>
+
+            <!-- MEMÓRIA DE VÍDEO -->
+            <h3>Memória de vídeo</h3>
+
+            <p id="uso-vram"></p>
+
+            <progress id="barra-vram" value="0" max="100"></progress>
+
+            <div class="informacoes">
+                <p id="total-vram"></p>
+                <p id="vram-disponivel"></p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        HARDWARE MONITOR — LOCAL SYSTEM
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
